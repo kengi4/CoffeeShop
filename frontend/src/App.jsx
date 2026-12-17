@@ -5,7 +5,7 @@ import CartPage from './pages/CartPage';
 import AdminPage from './pages/AdminPage';
 import OrderTrackingPage from './pages/OrderTrackingPage';
 import LoginPage from './pages/LoginPage';
-import { useAuth } from './AuthContext';
+import { useAuth } from './useAuth';
 import { ShoppingCart, LogOut, User as UserIcon, Coffee } from 'lucide-react';
 
 const ProtectedRoute = ({ children, requireAdmin }) => {
@@ -42,6 +42,11 @@ function App() {
 
   const clearCart = () => setCart([]);
 
+  const handleLogout = () => {
+    clearCart();
+    logout();
+  };
+
   const cartItemsCount = cart.reduce((acc, item) => acc + item.quantity, 0);
 
   return (
@@ -70,7 +75,7 @@ function App() {
               </Link>
             )}
             
-            <button className="logout-btn" onClick={logout}>
+            <button className="logout-btn" onClick={handleLogout} aria-label="Logout" title="Logout">
               <LogOut size={18} />
             </button>
           </div>
