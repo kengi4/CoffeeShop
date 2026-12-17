@@ -1,4 +1,4 @@
-﻿import { Routes, Route, Link, Navigate } from 'react-router-dom';
+import { Routes, Route, Link, Navigate } from 'react-router-dom';
 import { useState } from 'react';
 import MenuPage from './pages/MenuPage';
 import CartPage from './pages/CartPage';
@@ -42,6 +42,11 @@ function App() {
 
   const clearCart = () => setCart([]);
 
+  const handleLogout = () => {
+    clearCart();
+    logout();
+  };
+
   const cartItemsCount = cart.reduce((acc, item) => acc + item.quantity, 0);
 
   return (
@@ -57,7 +62,7 @@ function App() {
               <UserIcon size={18} />
               <span>{user.name}</span>
               {user.role === 'Client' && (
-                <span className="loyalty-badge">â˜… {user.loyaltyPoints || 0}</span>
+                <span className="loyalty-badge">★ {user.loyaltyPoints || 0}</span>
               )}
             </div>
             
@@ -70,7 +75,7 @@ function App() {
               </Link>
             )}
             
-            <button className="logout-btn" onClick={logout}>
+            <button className="logout-btn" onClick={handleLogout} aria-label="Logout" title="Logout">
               <LogOut size={18} />
             </button>
           </div>

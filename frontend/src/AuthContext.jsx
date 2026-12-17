@@ -1,24 +1,29 @@
-﻿import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { AuthContext } from './useAuth';
 
-export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null);
+const STORAGE_KEY = 'user';
 
-  useEffect(() => {
-    const savedUser = localStorage.getItem('user');
-    if (savedUser) {
-      setUser(JSON.parse(savedUser));
-    }
-  }, []);
+const readStoredUser = () => {
+  try {
+    const savedUser = localStorage.getItem(STORAGE_KEY);
+    return savedUser ? JSON.parse(savedUser) : null;
+  } catch {
+    localStorage.removeItem(STORAGE_KEY);
+    return null;
+  }
+};
+
+export const AuthProvider = ({ children }) => {
+  const [user, setUser] = useState(readStoredUser);
 
   const login = (userData) => {
     setUser(userData);
-    localStorage.setItem('user', JSON.stringify(userData));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(userData));
   };
 
   const logout = () => {
     setUser(null);
-    localStorage.removeItem('user');
+    localStorage.removeItem(STORAGE_KEY);
   };
 
   return (
