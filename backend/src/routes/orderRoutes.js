@@ -18,6 +18,7 @@ const updateStatusSchema = Joi.object({
     status: Joi.string().valid('Pending', 'Paid', 'In Progress', 'Ready', 'Completed').required()
 });
 
+router.get('/', orderController.getAllOrders);
 router.post('/', validate(orderSchema), orderController.createOrder);
 router.get('/:id', orderController.getOrderById);
 router.patch('/:id/status', validate(updateStatusSchema), orderController.updateOrderStatus);
