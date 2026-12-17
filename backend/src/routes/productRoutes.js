@@ -7,7 +7,7 @@ const productController = require('../controllers/productController');
 const productSchema = Joi.object({
     name: Joi.string().required(),
     description: Joi.string().allow('', null),
-    price: Joi.number().min(0).required(),
+    price: Joi.number().positive().required(),
     imageUrl: Joi.string().uri().allow('', null),
     isAvailable: Joi.boolean()
 });
