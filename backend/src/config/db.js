@@ -1,11 +1,35 @@
 const { Sequelize } = require('sequelize');
 require('dotenv').config();
 
-const sequelize = new Sequelize(process.env.DB_NAME, process.env.DB_USER, process.env.DB_PASSWORD, {
-    host: process.env.DB_HOST,
+const useSsl = process.env.DB_SSL === 'true' || (process.env.NODE_ENV === 'production' && Boolean(process.env.DATABASE_URL));
+
+const commonOptions = {
     dialect: 'postgres',
     logging: false,
-});
+    ...(useSsl
+        ? {
+              dialectOptions: {
+                  ssl: {
+                      require: true,
+                      rejectUnauthorized: false,
+                  },
+              },
+          }
+        : {}),
+};
+
+const sequelize = process.env.DATABASE_URL
+    ? new Sequelize(process.env.DATABASE_URL, commonOptions)
+    : new Sequelize(
+          process.env.DB_NAME || 'coffee_shop_db',
+          process.env.DB_USER || 'postgres',
+          process.env.DB_PASSWORD || 'root',
+          {
+              ...commonOptions,
+              host: process.env.DB_HOST || 'localhost',
+              port: Number(process.env.DB_PORT) || 5432,
+          }
+      );
 
 const connectDB = async () => {
     try {
@@ -13,6 +37,7 @@ const connectDB = async () => {
         console.log('PostgreSQL Database connected successfully.');
     } catch (error) {
         console.error('Unable to connect to the database:', error);
+        throw error;
     }
 };
 
