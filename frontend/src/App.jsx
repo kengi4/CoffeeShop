@@ -1,11 +1,11 @@
-import { Routes, Route, Link, Navigate } from 'react-router-dom';
+﻿import { Routes, Route, Link, Navigate } from 'react-router-dom';
 import { useState } from 'react';
 import MenuPage from './pages/MenuPage';
 import CartPage from './pages/CartPage';
 import AdminPage from './pages/AdminPage';
 import OrderTrackingPage from './pages/OrderTrackingPage';
 import LoginPage from './pages/LoginPage';
-import { useAuth } from './AuthContext';
+import { useAuth } from './useAuth';
 import { ShoppingCart, LogOut, User as UserIcon, Coffee } from 'lucide-react';
 
 const ProtectedRoute = ({ children, requireAdmin }) => {
@@ -57,7 +57,7 @@ function App() {
               <UserIcon size={18} />
               <span>{user.name}</span>
               {user.role === 'Client' && (
-                <span className="loyalty-badge">★ {user.loyaltyPoints || 0}</span>
+                <span className="loyalty-badge">â˜… {user.loyaltyPoints || 0}</span>
               )}
             </div>
             
