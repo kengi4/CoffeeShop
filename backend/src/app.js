@@ -18,6 +18,14 @@ const corsOrigin = process.env.CORS_ORIGIN
 app.use(cors({ origin: corsOrigin }));
 app.use(express.json());
 
+app.get('/', (_req, res) => {
+    res.json({
+        service: 'Coffee Shop API',
+        status: 'ok',
+        endpoints: ['/api/health', '/api/products', '/api/orders', '/api/users'],
+    });
+});
+
 app.get('/api/health', (_req, res) => {
     res.json({ status: 'ok' });
 });

@@ -1,10 +1,11 @@
 const { Product } = require('../models');
 
-const getAllProducts = async (req, res) => {
+const getAllProducts = async (_req, res) => {
     try {
         const products = await Product.findAll({ where: { isAvailable: true } });
         res.json(products);
     } catch (error) {
+        console.error(`[GET /api/products] ${error.name}: ${error.message}`);
         res.status(500).json({ error: error.message });
     }
 };
