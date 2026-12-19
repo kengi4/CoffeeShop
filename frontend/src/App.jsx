@@ -113,7 +113,7 @@ function App() {
             </div>
 
             {user.role === 'Admin' && (
-              <Link to="/admin" className="nav-text-link">Адмін</Link>
+              <Link to="/admin" className="nav-text-link">Адмін-панель</Link>
             )}
 
             {user.role === 'Client' && (
