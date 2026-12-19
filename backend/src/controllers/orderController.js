@@ -1,5 +1,6 @@
 const { sequelize } = require('../config/db');
 const { Order, OrderItem, Product, User } = require('../models');
+const { calculateOrderTotals, OrderCalculationError } = require('../utils/orderCalculator');
 
 const createOrder = async (req, res) => {
     try {
@@ -14,33 +15,11 @@ const createOrder = async (req, res) => {
         const products = await Product.findAll({ where: { id: uniqueIds } });
         const productMap = new Map(products.map((p) => [p.id, p]));
 
-        let totalPrice = 0;
-        const orderItemsData = [];
-
-        for (const item of items) {
-            const product = productMap.get(item.productId);
-            if (!product) {
-                return res.status(404).json({ error: `Product with ID ${item.productId} not found` });
-            }
-            if (!product.isAvailable) {
-                return res.status(400).json({ error: `Product ${product.name} is not available` });
-            }
-
-            const price = Number(product.price);
-            totalPrice += price * item.quantity;
-
-            orderItemsData.push({
-                productId: product.id,
-                quantity: item.quantity,
-                priceAtPurchase: price,
-            });
-        }
-
-        const roundedTotal = Math.round(totalPrice * 100) / 100;
+        const { totalPrice, orderItemsData } = calculateOrderTotals(items, productMap);
 
         const order = await sequelize.transaction(async (transaction) => {
             const createdOrder = await Order.create(
-                { userId, totalPrice: roundedTotal },
+                { userId, totalPrice },
                 { transaction }
             );
 
@@ -54,6 +33,9 @@ const createOrder = async (req, res) => {
 
         return res.status(201).json(order);
     } catch (error) {
+        if (error instanceof OrderCalculationError) {
+            return res.status(error.statusCode).json({ error: error.message });
+        }
         return res.status(500).json({ error: error.message });
     }
 };

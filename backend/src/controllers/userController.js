@@ -1,5 +1,17 @@
 const { User } = require('../models');
 
+const getAllUsers = async (_req, res) => {
+    try {
+        const users = await User.findAll({
+            attributes: ['id', 'telegramId', 'name', 'role', 'loyaltyPoints', 'createdAt'],
+            order: [['createdAt', 'DESC']],
+        });
+        return res.status(200).json(users);
+    } catch (error) {
+        return res.status(500).json({ error: error.message });
+    }
+};
+
 const loginUser = async (req, res) => {
     try {
         const { telegramId, name, phone, role } = req.body;
@@ -36,4 +48,4 @@ const getUserById = async (req, res) => {
     }
 };
 
-module.exports = { loginUser, createUser, getUserById };
+module.exports = { getAllUsers, loginUser, createUser, getUserById };
