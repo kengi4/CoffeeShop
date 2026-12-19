@@ -1,6 +1,10 @@
 node_modules
+logs
+coverage
+tests
 .env
 .env.*
 !.env.example
 *.log
 .git
+.oxlintrc.json
