@@ -48,7 +48,7 @@ function LoginPage() {
             disabled={isLoading}
           >
             <LogIn size={20} />
-            {isLoading ? 'Вхід…' : 'Увійти через Telegram'}
+            {isLoading ? 'Вхід…' : 'Увійти через Telegram (Демо)'}
           </button>
 
           <button

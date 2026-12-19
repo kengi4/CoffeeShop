@@ -203,11 +203,18 @@ h3 {
   font-size: 0.95rem;
   font-weight: 600;
   font-family: inherit;
+  text-decoration: none;
   transition: all 0.2s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+}
+
+.btn-sm {
+  padding: 0.42rem 0.85rem;
+  font-size: 0.85rem;
+  border-radius: 8px;
 }
 
 .btn-primary {
@@ -475,6 +482,20 @@ h3 {
 }
 
 /* Admin Panel */
+.admin-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.order-items-cell {
+  white-space: normal !important;
+  min-width: 180px;
+}
+
 .admin-form-card {
   margin-top: 1.5rem;
   background: #F8FAFC;
@@ -540,6 +561,12 @@ h3 {
   font-size: 1.15rem;
   font-weight: 700;
   margin: 0.85rem 0;
+}
+
+.status-badge-sm {
+  padding: 0.25rem 0.7rem;
+  font-size: 0.82rem;
+  margin: 0;
 }
 
 .status-pending {
