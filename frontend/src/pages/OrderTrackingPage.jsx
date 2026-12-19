@@ -4,6 +4,14 @@ import { api } from '../api';
 
 const TERMINAL_STATUSES = new Set(['Ready', 'Completed']);
 
+const STATUS_META = {
+  Pending: { label: 'Очікує підтвердження', className: 'status-badge status-pending' },
+  Paid: { label: 'Оплачено', className: 'status-badge status-progress' },
+  'In Progress': { label: 'Готується баристою', className: 'status-badge status-progress' },
+  Ready: { label: 'Готово до видачі!', className: 'status-badge status-ready' },
+  Completed: { label: 'Завершено', className: 'status-badge status-ready' },
+};
+
 function OrderTrackingPage() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -24,7 +32,7 @@ function OrderTrackingPage() {
         return null;
       }
       if (!hasLoadedRef.current) {
-        setError('Order not found or loading failed.');
+        setError('Замовлення не знайдено або виникла помилка завантаження.');
       }
       console.error(err);
       return null;
@@ -55,13 +63,13 @@ function OrderTrackingPage() {
     };
   }, [fetchOrder]);
 
-  if (loading && !order) return <div className="loading">Loading order status...</div>;
+  if (loading && !order) return <div className="loading">Завантаження статусу замовлення…</div>;
   if (error) {
     return (
-      <div className="error">
+      <div className="error" role="alert">
         <p>{error}</p>
         <button className="btn btn-primary" style={{ marginTop: '1rem' }} onClick={() => navigate('/')}>
-          Back to Menu
+          Повернутися до меню
         </button>
       </div>
     );
@@ -69,52 +77,49 @@ function OrderTrackingPage() {
   if (!order) return null;
 
   const isTerminal = TERMINAL_STATUSES.has(order.status);
+  const statusInfo = STATUS_META[order.status] || { label: order.status, className: 'status-badge status-pending' };
 
   return (
-    <div style={{ textAlign: 'center', marginTop: '2rem' }}>
-      <h2>Order Status</h2>
+    <div style={{ textAlign: 'center', marginTop: '1.5rem' }}>
+      <h2>Статус замовлення</h2>
 
       <div style={{
-        margin: '2rem auto',
-        padding: '2rem',
-        borderRadius: '8px',
-        background: '#f9f9f9',
-        display: 'inline-block',
-        minWidth: '300px'
+        margin: '1.5rem auto',
+        padding: '1.75rem',
+        borderRadius: '12px',
+        background: '#F8FAFC',
+        border: '1px solid #E2E8F0',
+        maxWidth: '420px',
+        width: '100%'
       }}>
-        <h3>Order #{String(order.id ?? '').substring(0, 8)}...</h3>
+        <h3>Замовлення #{String(order.id ?? '').substring(0, 8)}</h3>
 
-        <div style={{
-          fontSize: '1.5rem',
-          fontWeight: 'bold',
-          color: isTerminal ? '#27ae60' : '#d97706',
-          margin: '1rem 0'
-        }}>
-          {order.status}
+        <div className={statusInfo.className}>
+          {statusInfo.label}
         </div>
 
-        <p style={{ color: '#666', fontSize: '0.9rem' }}>
-          Total: ${Number(order.totalPrice).toFixed(2)}
+        <p style={{ color: 'var(--text-light)', fontSize: '0.95rem' }}>
+          Сума до сплати: <strong>{Number(order.totalPrice).toFixed(2)} ₴</strong>
         </p>
 
-        <div style={{ marginTop: '1.5rem', textAlign: 'left' }}>
-          <h4>Items:</h4>
+        <div style={{ marginTop: '1.25rem', textAlign: 'left' }}>
+          <h4>Позиції:</h4>
           <ul style={{ listStyle: 'none', padding: 0, marginTop: '0.5rem' }}>
             {order.OrderItems?.map((item, index) => (
-              <li key={item.id ?? `${item.productId}-${index}`} style={{ padding: '0.25rem 0', borderBottom: '1px solid #eee' }}>
-                {item.Product?.name} x{item.quantity}
+              <li key={item.id ?? `${item.productId}-${index}`} style={{ padding: '0.35rem 0', borderBottom: '1px solid #E2E8F0' }}>
+                {item.Product?.name} × {item.quantity}
               </li>
             ))}
           </ul>
         </div>
       </div>
 
-      <p style={{ color: '#888', fontSize: '0.8rem' }}>
-        {isTerminal ? '(Order is ready — auto-updates stopped)' : '(Status auto-updates every 5 seconds)'}
+      <p style={{ color: 'var(--text-light)', fontSize: '0.85rem' }}>
+        {isTerminal ? 'Замовлення готове — автооновлення зупинено.' : 'Статус оновлюється автоматично кожні 5 секунд.'}
       </p>
 
       <button className="btn btn-primary" style={{ marginTop: '1.25rem' }} onClick={() => navigate('/')}>
-        Back to Menu
+        Повернутися до меню
       </button>
     </div>
   );
