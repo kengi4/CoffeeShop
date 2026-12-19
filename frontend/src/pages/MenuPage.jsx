@@ -1,8 +1,12 @@
 import { useState, useEffect, useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import { Coffee } from 'lucide-react';
 import { api } from '../api';
+import { useAuth } from '../useAuth';
 
 function MenuPage({ cart = [], addToCart }) {
+  const { user } = useAuth();
+  const isAdmin = user?.role === 'Admin';
   const [products, setProducts] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [failedImages, setFailedImages] = useState({});
@@ -112,9 +116,15 @@ function MenuPage({ cart = [], addToCart }) {
                 <div className="product-info">
                   <h3 className="product-name">{product.name}</h3>
                   <p className="product-price">{Number(product.price).toFixed(2)} ₴</p>
-                  <button className="btn btn-primary" onClick={() => addToCart(product)}>
-                    {qty > 0 ? `Додати ще (у кошику: ${qty})` : 'Додати в кошик'}
-                  </button>
+                  {isAdmin ? (
+                    <Link to="/admin" className="btn btn-secondary">
+                      Керувати в адмін-панелі
+                    </Link>
+                  ) : (
+                    <button className="btn btn-primary" onClick={() => addToCart(product)}>
+                      {qty > 0 ? `Додати ще (у кошику: ${qty})` : 'Додати в кошик'}
+                    </button>
+                  )}
                 </div>
               </div>
             );

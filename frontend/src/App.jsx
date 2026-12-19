@@ -21,10 +21,11 @@ const readStoredCart = () => {
   }
 };
 
-const ProtectedRoute = ({ children, requireAdmin }) => {
+const ProtectedRoute = ({ children, requireAdmin, requireClient }) => {
   const { user } = useAuth();
   if (!user) return <Navigate to="/login" />;
   if (requireAdmin && user.role !== 'Admin') return <Navigate to="/" />;
+  if (requireClient && user.role !== 'Client') return <Navigate to="/admin" />;
   return children;
 };
 
@@ -112,7 +113,7 @@ function App() {
             </div>
 
             {user.role === 'Admin' && (
-              <Link to="/admin" className="nav-text-link">Адмін</Link>
+              <Link to="/admin" className="nav-text-link">Адмін-панель</Link>
             )}
 
             {user.role === 'Client' && (
@@ -140,7 +141,7 @@ function App() {
           } />
 
           <Route path="/cart" element={
-            <ProtectedRoute>
+            <ProtectedRoute requireClient={true}>
               <CartPage
                 cart={cart}
                 updateQuantity={updateQuantity}
