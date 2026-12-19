@@ -1,4 +1,5 @@
 const { sequelize } = require('../config/db');
+const logger = require('../config/logger');
 const User = require('./user');
 const Product = require('./product');
 const Order = require('./order');
@@ -15,7 +16,7 @@ OrderItem.belongsTo(Product, { foreignKey: 'productId' });
 
 const syncDB = async () => {
     await sequelize.sync({ alter: true });
-    console.log('Database synced');
+    logger.info('Database schema synchronized');
 };
 
 module.exports = {
